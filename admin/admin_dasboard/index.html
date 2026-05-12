@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Kantin — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOAST AREA -->
+  <div id="toast-area"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">e-<span>Kantin</span></div>
+      <div class="subtitle">Admin Dashboard</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" href="#" onclick="return false;">
+        <i class="bi bi-speedometer2"></i> Dashboard
+      </a>
+      <a class="nav-item" href="#"
+        onclick="showToast('info','Pengguna','Halaman pengguna belum tersedia.'); return false;">
+        <i class="bi bi-person"></i> Pengguna
+      </a>
+      <a class="nav-item" href="#" onclick="showToast('info','Tenant','Halaman tenant belum tersedia.'); return false;">
+        <i class="bi bi-shop"></i> Tenant
+      </a>
+      <a class="nav-item" href="#"
+        onclick="showToast('info','Kategori','Halaman kategori belum tersedia.'); return false;">
+        <i class="bi bi-tag"></i> Kategori
+      </a>
+      <a class="nav-item" href="#"
+        onclick="showToast('info','Transaksi','Halaman transaksi belum tersedia.'); return false;">
+        <i class="bi bi-receipt"></i> Transaksi
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a class="nav-item" href="#" onclick="showToast('info','Pengaturan','Membuka pengaturan...'); return false;">
+        <i class="bi bi-gear"></i> Pengaturan
+      </a>
+      <a class="nav-item" href="#"
+        onclick="showToast('warning','Keluar','Anda telah keluar dari sistem.'); return false;">
+        <i class="bi bi-box-arrow-right"></i> Keluar
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="search-bar">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari transaksi atau tenant..."
+          oninput="handleSearch(this.value)" />
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="showToast('info','Notifikasi','2 notifikasi baru menunggu.')">
+          <i class="bi bi-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="showToast('info','Bantuan','Membuka pusat bantuan...')">
+          <i class="bi bi-question-circle"></i>
+        </button>
+        <div class="user-chip" onclick="showToast('info','Profil','Membuka profil admin...')">
+          <div class="user-info">
+            <div class="name">Admin Pusat</div>
+            <div class="role">ADMINISTRATOR</div>
+          </div>
+          <div class="avatar">AP</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>Manajemen Tenant</h1>
+          <p>Kelola daftar gerai kantin dan pengaturan bagi hasil secara terpusat.</p>
+        </div>
+        <button class="btn-primary" onclick="handleTambahTenant()">
+          <i class="bi bi-plus"></i> Tambah Tenant Baru
+        </button>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-shop"></i></div>
+          <div>
+            <div class="stat-label">Total Gerai</div>
+            <div class="stat-value" id="stat-total">24</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+          <div>
+            <div class="stat-label">Gerai Aktif</div>
+            <div class="stat-value" id="stat-aktif">22</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-currency-dollar"></i></div>
+          <div>
+            <div class="stat-label">Rata-rata Bagi Hasil</div>
+            <div class="stat-value" id="stat-bagi">15.5%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE CARD -->
+      <div class="table-card">
+        <div class="table-filters">
+          <button class="filter-btn" onclick="filterKategori()">
+            Semua Kategori <i class="bi bi-chevron-down" style="font-size:11px"></i>
+          </button>
+          <button class="filter-btn" onclick="filterStatus()">
+            Semua Status <i class="bi bi-chevron-down" style="font-size:11px"></i>
+          </button>
+          <span class="table-info" id="table-count">Menampilkan 1–3 dari 12 tenant</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Tenant</th>
+              <th>Pemilik</th>
+              <th>Bagi Hasil</th>
+              <th>Status</th>
+              <th style="text-align:right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+
+        <div class="pagination">
+          <button class="nav-page-btn" id="btn-prev" onclick="changePage(-1)" disabled>
+            <i class="bi bi-chevron-left" style="font-size:11px"></i> Sebelumnya
+          </button>
+          <div class="page-btns" id="page-btns"></div>
+          <button class="nav-page-btn" id="btn-next" onclick="changePage(1)">
+            Selanjutnya <i class="bi bi-chevron-right" style="font-size:11px"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- BOTTOM GRID -->
+      <div class="bottom-grid">
+
+        <div class="info-card">
+          <h3>Peringatan Stok Rendah</h3>
+
+          <div class="stok-item">
+            <div class="stok-row">
+              <span class="stok-name">Bakso Pak Kumis – Daging Sapi</span>
+              <span class="stok-pct">12% Tersisa</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:12%"></div>
+            </div>
+          </div>
+
+          <div class="stok-item">
+            <div class="stok-row">
+              <span class="stok-name">Fresh Juice – Jeruk Peras</span>
+              <span class="stok-pct mid">28% Tersisa</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill mid" style="width:28%"></div>
+            </div>
+          </div>
+
+          <div class="stok-item">
+            <div class="stok-row">
+              <span class="stok-name">Pizza Mini – Keju Mozzarella</span>
+              <span class="stok-pct">8% Tersisa</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:8%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Performa Tenant Terbaik</h3>
+          <p class="perf-sub">Minggu ini: Bakso Pak Kumis memimpin volume transaksi.</p>
+          <div class="omzet-value">
+            Rp 12.4M <span class="omzet-label">Omzet Kotor</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

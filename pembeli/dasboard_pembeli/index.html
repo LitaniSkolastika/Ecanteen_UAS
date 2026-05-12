@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCanteen — Beranda</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOAST AREA -->
+<div id="toast-area"></div>
+
+<!-- ── TOPBAR ── -->
+<header class="topbar">
+  <a class="brand" href="#">CampusCanteen</a>
+
+  <div class="search-wrap">
+    <div class="search-bar">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Cari makanan favoritmu..." />
+    </div>
+  </div>
+
+  <div class="topbar-icons">
+    <button class="tb-icon" onclick="showToast('info','Notifikasi','2 promo baru tersedia!')">
+      <i class="bi bi-bell"></i>
+      <span class="notif-dot"></span>
+    </button>
+    <button class="tb-icon" onclick="viewCart()" style="position:relative">
+      <i class="bi bi-cart3"></i>
+      <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+    </button>
+    <div class="avatar-tb" onclick="showToast('info','Profil','Membuka profil pengguna...')">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80" alt="avatar" />
+    </div>
+  </div>
+</header>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Canteen Portal</div>
+    <div class="sidebar-sub">Layanan Makan Siang</div>
+
+    <nav>
+      <a class="nav-item active" href="#" onclick="return false;">
+        <i class="bi bi-house-door-fill"></i> Beranda
+      </a>
+      <a class="nav-item" href="#" onclick="showToast('info','Menu','Halaman menu belum tersedia.'); return false;">
+        <i class="bi bi-grid"></i> Menu
+      </a>
+      <a class="nav-item" href="#" onclick="showToast('info','Pesanan','Halaman pesanan belum tersedia.'); return false;">
+        <i class="bi bi-receipt"></i> Pesanan
+      </a>
+      <a class="nav-item" href="#" onclick="showToast('info','Profile','Halaman profile belum tersedia.'); return false;">
+        <i class="bi bi-person"></i> Profile
+      </a>
+    </nav>
+
+    <button class="view-cart-btn" onclick="viewCart()">
+      <i class="bi bi-cart-check-fill"></i> View Cart
+    </button>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+      <img
+        class="hero-img"
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85"
+        alt="Promo makanan"
+      />
+      <div class="hero-content">
+        <span class="hero-promo-tag">Promo Terbatas</span>
+        <h1 class="hero-title">Diskon 50% untuk<br>Pengguna Pertama!</h1>
+        <p class="hero-desc">
+          Nikmati makan siang sehat dan lezat dari tenant terpilih
+          dengan harga lebih hemat hari ini.
+        </p>
+        <button class="hero-btn" onclick="klaimPromo()">
+          <i class="bi bi-tag-fill"></i> Klaim Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- KATEGORI POPULER -->
+    <div class="section-header">
+      <div>
+        <div class="section-title">Kategori Populer</div>
+      </div>
+    </div>
+
+    <div class="kategori-grid">
+      <div class="kat-item" onclick="showToast('info','Makanan','Menampilkan semua makanan berat...')">
+        <div class="kat-icon makanan"><i class="bi bi-egg-fried"></i></div>
+        <span class="kat-label">Makanan</span>
+      </div>
+      <div class="kat-item" onclick="showToast('info','Minuman','Menampilkan semua minuman...')">
+        <div class="kat-icon minuman"><i class="bi bi-cup-hot-fill"></i></div>
+        <span class="kat-label">Minuman</span>
+      </div>
+      <div class="kat-item" onclick="showToast('info','Cemilan','Menampilkan semua cemilan...')">
+        <div class="kat-icon cemilan"><i class="bi bi-bag-heart-fill"></i></div>
+        <span class="kat-label">Cemilan</span>
+      </div>
+      <div class="kat-item" onclick="showToast('info','Pastry','Menampilkan semua pastry...')">
+        <div class="kat-icon pastry"><i class="bi bi-cake2-fill"></i></div>
+        <span class="kat-label">Pastry</span>
+      </div>
+    </div>
+
+    <!-- TENANT KANTIN -->
+    <div class="section-header">
+      <div>
+        <div class="section-title">Tenant Kantin</div>
+        <div class="section-sub">Pilih dari warung favorit Anda</div>
+      </div>
+      <button class="link-all" onclick="showToast('info','Tenant','Menampilkan semua tenant...')">
+        Lihat Semua
+      </button>
+    </div>
+
+    <div class="tenant-grid" id="tenant-grid">
+      <!-- diisi oleh JS -->
+    </div>
+
+    <!-- MENU TERPOPULER -->
+    <div class="section-header">
+      <div>
+        <div class="section-title">Menu Terpopuler</div>
+        <div class="section-sub">Menu yang paling banyak dipesan hari ini</div>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <!-- diisi oleh JS -->
+    </div>
+
+  </main>
+</div><!-- end layout -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

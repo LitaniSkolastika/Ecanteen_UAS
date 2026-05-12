@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kantin Sekolah – Tenant Dashboard</title>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="header">
+    <!-- Logo -->
+    <a class="header-logo" href="#">
+      <div class="logo-icon">
+        <i class="bi bi-shop"></i>
+      </div>
+      <div class="logo-text">
+        <h2>Kantin Sekolah</h2>
+        <span>Tenant Dashboard</span>
+      </div>
+    </a>
+
+    <!-- Search -->
+    <div class="header-search">
+      <i class="bi bi-search search-icon"></i>
+      <input type="text" placeholder="Cari transaksi…"/>
+    </div>
+
+    <!-- Right actions -->
+    <div class="header-right">
+      <button class="header-icon-btn" title="Notifikasi">
+        <i class="bi bi-bell"></i>
+      </button>
+      <button class="header-icon-btn" title="Pengaturan">
+        <i class="bi bi-gear"></i>
+      </button>
+
+      <!-- User chip -->
+      <div class="user-chip">
+        <div class="user-avatar">IS</div>
+        <div class="user-info">
+          <h4>Warung Ibu Siti</h4>
+          <div class="status">ONLINE</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ LAYOUT ══════════════ -->
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <nav>
+        <div class="nav-label">Menu</div>
+
+        <a href="#" class="nav-item active">
+          <i class="bi bi-grid-1x2"></i>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-menu-button-wide"></i>
+          Manajemen Menu
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-bag-check"></i>
+          Pesanan
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#" class="nav-item">
+          <i class="bi bi-question-circle"></i>
+          Bantuan
+        </a>
+        <a href="#" class="nav-item" style="color:#E8491E;">
+          <i class="bi bi-box-arrow-right"></i>
+          Keluar
+        </a>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- Page title -->
+      <div class="page-title">
+        <h1>Halo, Ibu Siti! 👋</h1>
+        <p>Berikut adalah ringkasan performa kantin Anda hari ini.</p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+
+        <!-- Pesanan -->
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon orange">
+              <i class="bi bi-bag"></i>
+            </div>
+            <span class="stat-badge up">+12%</span>
+          </div>
+          <div class="stat-label">Pesanan Hari Ini</div>
+          <div class="stat-value">42</div>
+        </div>
+
+        <!-- Pendapatan -->
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon green">
+              <i class="bi bi-cash-coin"></i>
+            </div>
+            <span class="stat-badge up">+8.4%</span>
+          </div>
+          <div class="stat-label">Pendapatan Hari Ini</div>
+          <div class="stat-value rp">Rp 840.000</div>
+        </div>
+
+        <!-- Pelanggan -->
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon blue">
+              <i class="bi bi-people"></i>
+            </div>
+            <span class="stat-badge stable">Stabil</span>
+          </div>
+          <div class="stat-label">Pelanggan Baru</div>
+          <div class="stat-value">18</div>
+        </div>
+
+        <!-- Rating -->
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon purple">
+              <i class="bi bi-star"></i>
+            </div>
+            <span class="stat-badge pop">Populer</span>
+          </div>
+          <div class="stat-label">Rating Rata-rata</div>
+          <div class="stat-value">4.9<span style="font-size:14px;font-weight:500;color:#999">/5.0</span></div>
+        </div>
+
+      </div>
+
+      <!-- Section header -->
+      <div class="section-header">
+        <div>
+          <h2>Pesanan Terbaru</h2>
+          <p>Pantau transaksi yang baru saja masuk</p>
+        </div>
+        <a href="#" class="link-all">Lihat Semua</a>
+      </div>
+
+      <!-- Order table -->
+      <div class="table-card">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>ID Pesanan</th>
+              <th>Menu</th>
+              <th>Pelanggan</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <td><span class="order-id">#ORD-2891</span></td>
+              <td>
+                <div class="menu-cell">
+                  <div class="menu-thumb">🍳</div>
+                  <span class="menu-name">Nasi Goreng Spesial</span>
+                </div>
+              </td>
+              <td><span class="customer-name">Budi Santoso</span></td>
+              <td><span class="total-price">Rp 25.000</span></td>
+              <td><span class="badge badge-process">Sedang Diproses</span></td>
+              <td>
+                <button class="action-btn" title="Aksi lainnya">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="order-id">#ORD-2890</span></td>
+              <td>
+                <div class="menu-cell">
+                  <div class="menu-thumb">🍗</div>
+                  <span class="menu-name">Ayam Penyet Sambal Ijo</span>
+                </div>
+              </td>
+              <td><span class="customer-name">Ani Wijaya</span></td>
+              <td><span class="total-price">Rp 28.000</span></td>
+              <td><span class="badge badge-done">Selesai</span></td>
+              <td>
+                <button class="action-btn" title="Aksi lainnya">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="order-id">#ORD-2889</span></td>
+              <td>
+                <div class="menu-cell">
+                  <div class="menu-thumb">🍜</div>
+                  <span class="menu-name">Mie Ayam Bakso</span>
+                </div>
+              </td>
+              <td><span class="customer-name">Randi Pratama</span></td>
+              <td><span class="total-price">Rp 22.000</span></td>
+              <td><span class="badge badge-done">Selesai</span></td>
+              <td>
+                <button class="action-btn" title="Aksi lainnya">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="order-id">#ORD-2888</span></td>
+              <td>
+                <div class="menu-cell">
+                  <div class="menu-thumb">🧋</div>
+                  <span class="menu-name">Es Teh Manis Jumbo</span>
+                </div>
+              </td>
+              <td><span class="customer-name">Siska Amelia</span></td>
+              <td><span class="total-price">Rp 5.000</span></td>
+              <td><span class="badge badge-cancel">Dibatalkan</span></td>
+              <td>
+                <button class="action-btn" title="Aksi lainnya">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="order-id">#ORD-2887</span></td>
+              <td>
+                <div class="menu-cell">
+                  <div class="menu-thumb">🥣</div>
+                  <span class="menu-name">Soto Ayam Madura</span>
+                </div>
+              </td>
+              <td><span class="customer-name">Dewi Lestari</span></td>
+              <td><span class="total-price">Rp 20.000</span></td>
+              <td><span class="badge badge-done">Selesai</span></td>
+              <td>
+                <button class="action-btn" title="Aksi lainnya">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <!-- Table footer -->
+        <div class="table-footer">
+          <span class="table-info">Menampilkan 5 dari 42 transaksi</span>
+          <div class="pagination">
+            <button class="page-btn"><i class="bi bi-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

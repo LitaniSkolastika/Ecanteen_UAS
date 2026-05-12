@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>e-Kantin — Manajemen Pengguna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-logo">e-Kantin</span>
+      <span class="brand-sub">Admin Dashboard</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item"><i class="bi bi-grid nav-icon"></i> Dashboard</a>
+      <a href="#" class="nav-item active"><i class="bi bi-person nav-icon"></i> Pengguna</a>
+      <a href="#" class="nav-item"><i class="bi bi-shop nav-icon"></i> Tenant</a>
+      <a href="#" class="nav-item"><i class="bi bi-tag nav-icon"></i> Kategori</a>
+      <a href="#" class="nav-item"><i class="bi bi-arrow-left-right nav-icon"></i> Transaksi</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item"><i class="bi bi-gear nav-icon"></i> Pengaturan</a>
+      <a href="#" class="nav-item"><i class="bi bi-box-arrow-right nav-icon"></i> Keluar</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-search">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" placeholder="Cari transaksi atau tenant..." />
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn"><i class="bi bi-bell"></i></button>
+        <button class="icon-btn"><i class="bi bi-question-circle"></i></button>
+        <div class="admin-info">
+          <div class="admin-text">
+            <span class="admin-name">Admin Pusat</span>
+            <span class="admin-role">ADMINISTRATOR</span>
+          </div>
+          <div class="admin-avatar">AP</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE BODY -->
+    <main class="page-body">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Manajemen Pengguna</h1>
+          <p class="page-sub">Kelola data siswa, guru, dan staf administrasi sekolah</p>
+        </div>
+        <button class="btn-primary" id="btnTambah">
+          <i class="bi bi-person-plus"></i> Tambah Pengguna Baru
+        </button>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon orange-bg"><i class="bi bi-people"></i></span>
+            <span class="stat-badge positive">+12%</span>
+          </div>
+          <div class="stat-label">TOTAL PENGGUNA</div>
+          <div class="stat-value">2,540</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon blue-bg"><i class="bi bi-mortarboard"></i></span>
+          </div>
+          <div class="stat-label">SISWA AKTIF</div>
+          <div class="stat-value">2,310</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon purple-bg"><i class="bi bi-person-badge"></i></span>
+          </div>
+          <div class="stat-label">GURU & STAF</div>
+          <div class="stat-value">230</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon green-bg"><i class="bi bi-wallet2"></i></span>
+            <span class="stat-badge kantinpay">KantinPay</span>
+          </div>
+          <div class="stat-label">TOTAL SALDO</div>
+          <div class="stat-value">Rp 45.2M</div>
+        </div>
+      </div>
+
+      <!-- TABLE SECTION -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="tab-group">
+            <button class="tab active" data-tab="semua">Semua</button>
+            <button class="tab" data-tab="siswa">Siswa</button>
+            <button class="tab" data-tab="guru">Guru</button>
+            <button class="tab filter-tab active-filter" data-tab="status">Semua Status</button>
+          </div>
+          <button class="btn-export"><i class="bi bi-download"></i> Export Data</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>PENGGUNA</th>
+              <th>NIS / NIP</th>
+              <th>PERAN</th>
+              <th>SALDO KANTINPAY</th>
+              <th>STATUS</th>
+              <th class="text-right">AKSI</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+
+        <div class="table-footer">
+          <span class="table-info">Menampilkan 1-4 dari 2,540 pengguna</span>
+          <div class="pagination">
+            <button class="page-btn" disabled>‹</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-ellipsis">...</span>
+            <button class="page-btn">635</button>
+            <button class="page-btn">›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM SECTION -->
+      <div class="bottom-grid">
+
+        <!-- Chart -->
+        <div class="chart-card">
+          <div class="chart-title">
+            <i class="bi bi-bar-chart"></i> Ringkasan Registrasi Mingguan
+          </div>
+          <div class="bar-chart" id="barChart">
+            <!-- Bars injected by JS -->
+          </div>
+          <div class="bar-labels" id="barLabels"></div>
+        </div>
+
+        <!-- Balance Health -->
+        <div class="health-card">
+          <div class="health-title">Kesehatan Saldo</div>
+          <div class="health-sub">Persentase pengguna dengan saldo memadai</div>
+
+          <div class="health-item">
+            <div class="health-row">
+              <span class="health-label">Siswa (&gt; Rp 50rb)</span>
+              <span class="health-pct orange">78%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 78%"></div>
+            </div>
+          </div>
+
+          <div class="health-item">
+            <div class="health-row">
+              <span class="health-label">Guru (&gt; Rp 100rb)</span>
+              <span class="health-pct orange">92%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 92%"></div>
+            </div>
+          </div>
+
+          <a href="#" class="health-link">Lihat Laporan Keuangan Detail <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusCanteen – Pesanan Saya</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar">
+    <div class="navbar-brand">Campus<span>Canteen</span></div>
+    <nav class="navbar-links">
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#" class="active">Orders</a>
+    </nav>
+    <div class="navbar-actions">
+      <button class="icon-btn"><i class="bi bi-cart3"></i></button>
+      <button class="icon-btn"><i class="bi bi-bell"></i></button>
+      <div class="avatar"><img src="https://i.pravatar.cc/36?img=47" alt="avatar"/></div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div>
+          <div class="sidebar-title">Canteen Portal</div>
+          <div class="sidebar-sub">Lunch Services</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item">
+          <i class="bi bi-house-door"></i> Home
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-bag-heart"></i> Menu
+        </a>
+        <a href="#" class="nav-item active">
+          <i class="bi bi-receipt"></i> Orders
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-person"></i> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-cart">
+          <i class="bi bi-cart3"></i> View Cart
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1 class="page-title">Pesanan Saya</h1>
+          <p class="page-sub">Pantau status makan siang Anda dan riwayat transaksi di sini.</p>
+        </div>
+        <div class="page-header-right">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchInput" placeholder="Cari ID Pesanan..."/>
+          </div>
+          <button class="btn-filter" id="btnFilter">
+            <i class="bi bi-sliders"></i> Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Dropdown -->
+      <div class="filter-dropdown" id="filterDropdown">
+        <div class="filter-title">Filter Status</div>
+        <div class="filter-options">
+          <button class="filter-opt active" data-status="all">Semua</button>
+          <button class="filter-opt" data-status="menunggu">Menunggu Pembayaran</button>
+          <button class="filter-opt" data-status="bayar">Sudah Bayar</button>
+          <button class="filter-opt" data-status="selesai">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i class="bi bi-bag-check"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">SEDANG PROSES</div>
+            <div class="stat-value">2 Pesanan</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teal">
+            <i class="bi bi-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">SELESAI BULAN INI</div>
+            <div class="stat-value">24 Pesanan</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="bi bi-receipt"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">TOTAL PENGELUARAN</div>
+            <div class="stat-value">Rp 450.000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="table-card">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>ID PESANAN</th>
+              <th>ITEM UTAMA</th>
+              <th>TANGGAL</th>
+              <th>TOTAL</th>
+              <th>STATUS</th>
+              <th>AKSI</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <i class="bi bi-inbox"></i>
+          <p>Tidak ada pesanan ditemukan.</p>
+        </div>
+
+        <!-- Pagination -->
+        <div class="table-footer">
+          <div class="table-info" id="tableInfo">Menampilkan 1-3 dari 45 pesanan</div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

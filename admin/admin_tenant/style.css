@@ -1,0 +1,201 @@
+/* ===========================
+   TENANT PAGE — tenant.css
+   Extends style.css
+   =========================== */
+
+/* Extra stat color */
+:root {
+  --red-bg-soft: #FEF2F2;
+}
+
+.red-bg {
+  background: var(--red-bg-soft);
+}
+
+/* 4-column stats (reuse .stats-grid from style.css) */
+.stats-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ===========================
+   TOOLBAR (Tenant-specific)
+   =========================== */
+.tenant-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Custom select */
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 32px 7px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.select-wrap select:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(232, 69, 10, 0.08);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  font-size: 11px;
+  color: var(--gray-400);
+}
+
+/* ===========================
+   TENANT TABLE ROWS
+   =========================== */
+
+/* Tenant name cell */
+.tenant-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tenant-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.tenant-name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--gray-900);
+}
+
+.tenant-id {
+  font-size: 11.5px;
+  color: var(--gray-400);
+  font-family: var(--mono);
+}
+
+/* Status badges for tenant */
+.status-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-selesai {
+  background: #DCFCE7;
+  color: #16A34A;
+}
+
+.status-menunggu {
+  background: #FEF9C3;
+  color: #CA8A04;
+}
+
+.status-nonaktif {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+/* Kategori text */
+.kategori-text {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+.page-footer {
+  text-align: center;
+  padding: 16px 28px;
+  font-size: 12.5px;
+  color: var(--gray-400);
+  border-top: 1px solid var(--gray-100);
+  background: #fff;
+  margin-top: auto;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 900px) {
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tenant-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-left {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .select-wrap {
+    flex: 1 1 48%;
+    min-width: 180px;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+
+  .data-table {
+    min-width: 700px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .select-wrap {
+    flex: 1 1 100%;
+  }
+
+  .tenant-toolbar {
+    gap: 10px;
+  }
+
+  .page-footer {
+    padding: 16px 20px;
+  }
+}

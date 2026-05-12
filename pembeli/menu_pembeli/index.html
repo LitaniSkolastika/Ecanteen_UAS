@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCanteen — Daftar Menu</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOAST AREA -->
+<div id="toast-area"></div>
+
+<!-- ── TOPBAR ── -->
+<header class="topbar">
+  <a class="brand" href="#">CampusCanteen</a>
+
+  <nav class="top-nav">
+    <a class="top-nav-item" href="../beranda/beranda.html">Home</a>
+    <a class="top-nav-item active" href="#" onclick="return false;">Menu</a>
+    <a class="top-nav-item" href="#" onclick="showToast('info','Orders','Halaman pesanan belum tersedia.'); return false;">Orders</a>
+  </nav>
+
+  <div class="topbar-search">
+    <i class="bi bi-search"></i>
+    <input type="text" placeholder="Cari menu favoritmu..." oninput="handleSearch(this.value)" />
+  </div>
+
+  <div class="topbar-right">
+    <button class="tb-icon" onclick="showToast('info','Keranjang','Lihat keranjang di panel kanan.')" style="position:relative">
+      <i class="bi bi-cart3"></i>
+      <span class="cart-badge-top" id="cart-badge-top">0</span>
+    </button>
+    <button class="tb-icon" onclick="showToast('info','Notifikasi','2 promo baru tersedia!')">
+      <i class="bi bi-bell"></i>
+    </button>
+    <div class="avatar-tb" onclick="showToast('info','Profil','Membuka profil pengguna...')">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80" alt="avatar" />
+    </div>
+  </div>
+</header>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+  <!-- ── SIDEBAR KIRI ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo-box">
+      <div class="sidebar-logo-icon"><i class="bi bi-x-lg"></i></div>
+      <div>
+        <div class="sidebar-title">Canteen Portal</div>
+        <div class="sidebar-sub">Lunch Services</div>
+      </div>
+    </div>
+
+    <nav>
+      <a class="nav-item" href="../beranda/beranda.html">
+        <i class="bi bi-house-door"></i> Beranda
+      </a>
+      <a class="nav-item active" href="#" onclick="return false;">
+        <i class="bi bi-grid"></i> Menu
+      </a>
+      <a class="nav-item" href="#" onclick="showToast('info','Pesanan','Halaman pesanan belum tersedia.'); return false;">
+        <i class="bi bi-receipt"></i> Pesanan
+      </a>
+      <a class="nav-item" href="#" onclick="showToast('info','Profile','Halaman profile belum tersedia.'); return false;">
+        <i class="bi bi-person"></i> Profile
+      </a>
+    </nav>
+
+    <button class="view-cart-btn" onclick="showToast('info','Keranjang','Lihat keranjang di panel kanan.')">
+      <i class="bi bi-cart-check-fill"></i> View Cart
+    </button>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div>
+        <h1>Daftar Menu</h1>
+        <p>Pilih hidangan segar untuk hari ini</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" id="tab-semua"   onclick="setFilter('semua')">Semua</button>
+        <button class="filter-tab"        id="tab-makanan" onclick="setFilter('makanan')">Makanan</button>
+        <button class="filter-tab"        id="tab-minuman" onclick="setFilter('minuman')">Minuman</button>
+      </div>
+    </div>
+
+    <!-- MENU GRID -->
+    <div class="menu-grid" id="menu-grid">
+      <!-- diisi oleh menu.js -->
+    </div>
+
+  </main>
+
+  <!-- ── CART SIDEBAR KANAN ── -->
+  <aside class="cart-sidebar">
+    <div class="cart-header">
+      <span class="cart-title">Keranjang Saya</span>
+      <span class="cart-count-badge" id="cart-count-badge">0 Item</span>
+    </div>
+
+    <!-- Cart items -->
+    <div class="cart-items" id="cart-items">
+      <!-- diisi oleh menu.js -->
+    </div>
+
+    <!-- Empty state -->
+    <div class="cart-empty" id="cart-empty" style="display:none">
+      <i class="bi bi-cart-x"></i>
+      <p>Keranjang masih kosong</p>
+    </div>
+
+    <!-- Summary -->
+    <div id="cart-summary" style="display:none">
+      <div class="cart-summary">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">Rp 0</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Biaya Layanan</span>
+          <span id="biaya-layanan">Rp 2.000</span>
+        </div>
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-value" id="grand-total">Rp 0</span>
+        </div>
+      </div>
+
+      <button class="checkout-btn" id="checkout-btn" onclick="checkout()">
+        Lanjut ke Checkout <i class="bi bi-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+</div><!-- end layout -->
+
+<script src="app.js"></script>
+<script>
+  // Search handler (inline karena simple)
+  function handleSearch(q) {
+    const val = q.toLowerCase().trim();
+    const { allMenus, activeFilter } = window;
+    // expose globals
+  }
+</script>
+</body>
+</html>

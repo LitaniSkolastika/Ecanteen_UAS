@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusCanteen – Lacak Pesanan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar">
+    <div class="navbar-brand">Campus<span>Canteen</span></div>
+    <nav class="navbar-links">
+      <a href="#">Home</a>
+      <a href="#" class="active">Menu</a>
+      <a href="#">Orders</a>
+      <a href="#">Profile</a>
+    </nav>
+    <div class="navbar-actions">
+      <button class="icon-btn"><i class="bi bi-cart3"></i></button>
+      <button class="icon-btn"><i class="bi bi-bell"></i></button>
+      <div class="avatar"><img src="https://i.pravatar.cc/36?img=47" alt="avatar"/></div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-icon"><i class="bi bi-x-lg"></i></div>
+        <div>
+          <div class="sidebar-title">Canteen Portal</div>
+          <div class="sidebar-sub">Lunch Services</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item">
+          <i class="bi bi-house-door"></i> Beranda
+        </a>
+        <a href="#" class="nav-item active">
+          <i class="bi bi-bag-heart"></i> Menu
+        </a>
+        <a href="#" class="nav-item nav-pesanan">
+          <i class="bi bi-receipt"></i> Pesanan
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-grid"></i>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-person"></i> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-cart">
+          <i class="bi bi-cart3"></i> View Cart
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+      <div class="content">
+
+        <!-- Page Title -->
+        <div class="page-header">
+          <h1 class="page-title">Lacak Pesanan</h1>
+          <p class="page-sub">Pesanan Anda sedang dalam proses. Silakan periksa status secara berkala.</p>
+        </div>
+
+        <!-- Left Column -->
+        <div class="two-col">
+          <div class="col-left">
+
+            <!-- Estimasi Banner -->
+            <div class="estimasi-banner">
+              <span class="estimasi-text">
+                <i class="bi bi-clock"></i> ESTIMASI: <span id="countdown">5 MENIT LAGI</span>
+              </span>
+              <span class="order-id">ID: #ORD-99281</span>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="progress-card">
+              <div class="steps">
+                <!-- Step 1: Done -->
+                <div class="step done">
+                  <div class="step-circle done">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                  <div class="step-label">Pesanan<br/>Diterima</div>
+                </div>
+                <div class="step-line done"></div>
+
+                <!-- Step 2: Done -->
+                <div class="step done">
+                  <div class="step-circle done">
+                    <i class="bi bi-basket2"></i>
+                  </div>
+                  <div class="step-label">Sedang<br/>Disiapkan</div>
+                </div>
+                <div class="step-line done"></div>
+
+                <!-- Step 3: Active -->
+                <div class="step active">
+                  <div class="step-circle active">
+                    <i class="bi bi-bag-check"></i>
+                  </div>
+                  <div class="step-label active-label">Siap<br/>Diambil</div>
+                </div>
+                <div class="step-line"></div>
+
+                <!-- Step 4: Pending -->
+                <div class="step">
+                  <div class="step-circle pending">
+                    <i class="bi bi-flag"></i>
+                  </div>
+                  <div class="step-label muted">Selesai</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notification Box -->
+            <div class="notif-box">
+              <div class="notif-icon">
+                <i class="bi bi-house-door-fill"></i>
+              </div>
+              <div class="notif-content">
+                <div class="notif-title">Makanan Kamu Sudah Ready!</div>
+                <div class="notif-desc">Silakan menuju ke Loket Pengambilan 2 dan tunjukkan nomor pesanan ini kepada petugas kantin.</div>
+              </div>
+              <button class="btn-qr" id="btnQR">Tampilkan QR</button>
+            </div>
+
+            <!-- Bottom Info Grid -->
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="info-card-label">
+                  <i class="bi bi-geo-alt"></i> LOKASI KANTIN
+                </div>
+                <div class="info-card-title">Kantin Pusat Lt. 1</div>
+                <div class="info-card-sub">Gedung Akademik Samping Perpustakaan</div>
+              </div>
+              <div class="info-card">
+                <div class="info-card-label">
+                  <i class="bi bi-wallet2"></i> PEMBAYARAN
+                </div>
+                <div class="info-card-title">E-Wallet (Dana)</div>
+                <div class="info-card-status">
+                  <i class="bi bi-check-lg"></i> Berhasil Terbayar
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Order Detail -->
+          <aside class="col-right">
+            <div class="order-detail-card">
+              <div class="detail-title">Rincian Pesanan</div>
+
+              <div class="order-items">
+                <div class="order-item">
+                  <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=80&h=80&fit=crop" alt="Nasi Goreng"/>
+                  <div class="item-info">
+                    <div class="item-name">Nasi Goreng Spesial</div>
+                    <div class="item-note">1x • Tanpa Pedas</div>
+                  </div>
+                  <div class="item-price">Rp 15.000</div>
+                </div>
+
+                <div class="order-item">
+                  <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=80&h=80&fit=crop" alt="Es Teh"/>
+                  <div class="item-info">
+                    <div class="item-name">Es Teh Manis</div>
+                    <div class="item-note">1x • Kurang Gula</div>
+                  </div>
+                  <div class="item-price">Rp 5.000</div>
+                </div>
+              </div>
+
+              <div class="order-summary">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span>Rp 20.000</span>
+                </div>
+                <div class="summary-row">
+                  <span>Biaya Layanan</span>
+                  <span>Rp 1.000</span>
+                </div>
+                <div class="summary-row total">
+                  <span>Total</span>
+                  <span>Rp 21.000</span>
+                </div>
+              </div>
+
+              <button class="btn-bantuan">
+                <i class="bi bi-question-circle"></i> Butuh Bantuan?
+              </button>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ── QR MODAL ── -->
+  <div class="modal-overlay" id="qrModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal"><i class="bi bi-x-lg"></i></button>
+      <div class="modal-title">QR Code Pesanan</div>
+      <div class="modal-order-id">#ORD-99281</div>
+      <div class="qr-placeholder">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+          <rect x="10" y="10" width="40" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+          <rect x="20" y="20" width="20" height="20" rx="2" fill="#1a1a1a"/>
+          <rect x="70" y="10" width="40" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+          <rect x="80" y="20" width="20" height="20" rx="2" fill="#1a1a1a"/>
+          <rect x="10" y="70" width="40" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+          <rect x="20" y="80" width="20" height="20" rx="2" fill="#1a1a1a"/>
+          <rect x="70" y="70" width="10" height="10" fill="#1a1a1a"/>
+          <rect x="85" y="70" width="10" height="10" fill="#1a1a1a"/>
+          <rect x="100" y="70" width="10" height="10" fill="#1a1a1a"/>
+          <rect x="70" y="85" width="10" height="10" fill="#1a1a1a"/>
+          <rect x="100" y="85" width="10" height="10" fill="#1a1a1a"/>
+          <rect x="70" y="100" width="10" height="10" fill="#1a1a1a"/>
+          <rect x="85" y="100" width="25" height="10" fill="#1a1a1a"/>
+          <rect x="55" y="10" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="55" y="25" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="55" y="40" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="10" y="55" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="25" y="55" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="40" y="55" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="55" y="55" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="70" y="55" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="85" y="55" width="8" height="8" fill="#1a1a1a"/>
+          <rect x="100" y="55" width="8" height="8" fill="#1a1a1a"/>
+        </svg>
+      </div>
+      <p class="modal-hint">Tunjukkan QR ini kepada petugas kantin di <strong>Counter A-12</strong></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

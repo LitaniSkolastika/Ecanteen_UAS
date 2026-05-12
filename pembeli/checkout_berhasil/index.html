@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusCanteen – Pembayaran Berhasil</title>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── TOP NAVBAR ── -->
+  <header class="navbar">
+    <div class="navbar-brand">Campus<span>Canteen</span></div>
+    <nav class="navbar-links">
+      <a href="#">Home</a>
+      <a href="#" class="active">Menu</a>
+      <a href="#">Orders</a>
+      <a href="#">Profile</a>
+    </nav>
+    <div class="navbar-actions">
+      <button class="icon-btn"><i class="bi bi-cart3"></i><span class="badge">3</span></button>
+      <button class="icon-btn"><i class="bi bi-bell"></i></button>
+      <div class="avatar"><img src="https://i.pravatar.cc/36?img=47" alt="avatar"/></div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-icon"><i class="bi bi-bag-heart-fill"></i></div>
+        <div>
+          <div class="sidebar-title">Canteen Portal</div>
+          <div class="sidebar-sub">Lunch Services</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item">
+          <i class="bi bi-house-door"></i> Beranda
+        </a>
+        <a href="#" class="nav-item active">
+          <i class="bi bi-bag-heart"></i> Menu
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-receipt"></i> Pesanan
+        </a>
+        <a href="#" class="nav-item">
+          <i class="bi bi-person"></i> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-cart">
+          <i class="bi bi-cart3"></i> View Cart
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main">
+      <div class="card-wrapper">
+
+        <!-- Success Header -->
+        <div class="success-header">
+          <div class="check-circle">
+            <i class="bi bi-check-lg"></i>
+          </div>
+          <h2 class="success-title">Pembayaran Berhasil!</h2>
+          <p class="success-desc">
+            Terima kasih! Pesanan Anda <strong>#ORD-99281</strong> telah diterima
+            dan saat ini sedang disiapkan oleh tim dapur.
+          </p>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary">
+          <div class="summary-label">RINGKASAN PEMBAYARAN</div>
+
+          <div class="summary-row">
+            <span class="summary-key">Metode Pembayaran</span>
+            <span class="summary-val">
+              <i class="bi bi-qr-code summary-icon"></i> QR Code
+            </span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-key">Total yang Dibayar</span>
+            <span class="summary-val price">Rp 42.500</span>
+          </div>
+
+          <!-- Info Boxes -->
+          <div class="info-boxes">
+            <div class="info-box">
+              <i class="bi bi-clock"></i>
+              <div>
+                <div class="info-box-label">Estimasi Siap</div>
+                <div class="info-box-value">15 Menit</div>
+              </div>
+            </div>
+            <div class="info-box">
+              <i class="bi bi-geo-alt"></i>
+              <div>
+                <div class="info-box-label">Lokasi Pengambilan</div>
+                <div class="info-box-value">Counter A-12</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button class="btn-primary" onclick="window.location.href='../lacak_pesanan/index.html'">
+            <i class="bi bi-truck"></i> Lacak Pesanan
+          </button>
+          <button class="btn-secondary">Kembali ke Beranda</button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
